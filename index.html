@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Neon Nirvana</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,700;1,400&family=Rajdhani:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+
+  <!-- Background Elements -->
+  <div id="flash-overlay"></div>
+  <div class="grid-container">
+    <div class="perspective-grid"></div>
+  </div>
+  <div class="floating-glyphs">
+    <div class="glyph" style="left: 10%; animation-delay: 0s;">ॐ</div>
+    <div class="glyph" style="left: 30%; animation-delay: -2s;">覚</div>
+    <div class="glyph" style="left: 70%; animation-delay: -5s;">空</div>
+    <div class="glyph" style="left: 85%; animation-delay: -1s;">無</div>
+    <div class="glyph" style="left: 50%; animation-delay: -4s;">光</div>
+  </div>
+
+  <!-- 3D Canvas -->
+  <div id="canvas-container"></div>
+
+  <!-- Audio Control & Record -->
+  <div class="top-bar">
+    <button id="btn-audio" class="icon-btn">ॐ Unmute</button>
+    <button id="btn-record" class="icon-btn recording-hidden">⏺️ Record Session</button>
+    <span id="record-timer" class="hidden">00:00</span>
+  </div>
+
+  <!-- Auto Journey Progress -->
+  <div id="journey-bar-container" class="hidden">
+    <div id="journey-bar">
+      <div class="journey-segment" id="seg-1"></div>
+      <div class="journey-segment" id="seg-2"></div>
+      <div class="journey-segment" id="seg-3"></div>
+      <div class="journey-segment" id="seg-4"></div>
+      <div class="journey-segment" id="seg-5"></div>
+      <div class="journey-segment" id="seg-6"></div>
+      <div class="journey-segment" id="seg-7"></div>
+    </div>
+  </div>
+
+  <!-- Mantra Typewriter -->
+  <div id="mantra-container" class="hidden">
+    <p id="mantra-text"></p>
+  </div>
+
+  <!-- Breathing Guide -->
+  <div id="breathing-guide" class="hidden">
+    <div class="breath-circle"></div>
+    <div class="breath-text">Inhale</div>
+  </div>
+
+  <!-- Info Panel (Right Side) -->
+  <div id="info-panel" class="info-panel">
+    <div class="panel-header">
+      <h2 id="panel-title">NEON NIRVANA</h2>
+      <p id="panel-sanskrit" class="sanskrit">Cyberpunk Enlightenment</p>
+    </div>
+    
+    <div id="panel-details" class="hidden">
+      <div class="detail-row"><span>Element:</span> <span id="c-element"></span></div>
+      <div class="detail-row"><span>Focus:</span> <span id="c-focus"></span></div>
+      <div class="detail-row"><span>Emotion:</span> <span id="c-emotion"></span></div>
+      <div class="freq-badge" id="c-freq">Hz</div>
+      <button id="btn-copy-mantra" class="btn-primary" style="width: 100%; margin-top: 10px;">Copy Mantra</button>
+    </div>
+
+    <div id="panel-idle">
+      <p>Select a Chakra to attune your frequency.</p>
+      <button id="btn-journey" class="btn-primary mt-4">🔮 BEGIN FULL JOURNEY</button>
+      
+      <div class="chakra-profile mt-4">
+        <h3>Your Chakra Profile</h3>
+        <div id="profile-bars" class="profile-bars"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Completion Screen -->
+  <div id="completion-screen" class="screen hidden">
+    <h1>Journey Complete 🙏</h1>
+    <p>You have aligned your digital self with the cosmic grid.</p>
+    <button id="btn-restart" class="btn-primary mt-4">Return to the Matrix</button>
+  </div>
+
+  <script type="module" src="/main.js"></script>
+</body>
+</html>
