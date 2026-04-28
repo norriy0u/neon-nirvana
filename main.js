@@ -44,17 +44,17 @@ function initAudio() {
   const dest = audioCtx.createMediaStreamDestination();
   masterGain.connect(dest);
   masterGain.connect(audioCtx.destination); // Also hear it
-  masterGain.gain.value = 0.5;
+  masterGain.gain.value = 1.0; // Increased volume
 
-  // Base frequencies
+  // Base frequencies (increased pitch so it's audible on laptop speakers)
   baseGain = audioCtx.createGain();
-  baseGain.gain.value = 0.1;
+  baseGain.gain.value = 0.2; // Increased volume
   baseGain.connect(masterGain);
   
-  const osc40 = audioCtx.createOscillator();
-  osc40.frequency.value = 40;
-  osc40.connect(baseGain);
-  osc40.start();
+  const oscBase = audioCtx.createOscillator();
+  oscBase.frequency.value = 120; // Changed from 40Hz to 120Hz to be audible
+  oscBase.connect(baseGain);
+  oscBase.start();
 
   // Bowl
   setInterval(playBowl, 10000);
@@ -131,7 +131,24 @@ function fadeChakraAudio(index, fadeIn) {
   if (!audioCtx) return;
   const t = audioCtx.currentTime;
   chakraGains[index].gain.cancelScheduledValues(t);
-  chakraGains[index].gain.setTargetAtTime(fadeIn ? 0.3 : 0, t, 0.5);
+  chakraGains[index].gain.setTargetAtTime(fadeIn ? 1.0 : 0, t, 0.5); // Increased from 0.3 to 1.0
+}
+
+function playChime(freq) {
+  if (!audioCtx) return;
+  const osc = audioCtx.createOscillator();
+  const gain = audioCtx.createGain();
+  osc.type = 'sine';
+  osc.frequency.value = freq * 2; // High pitch chime
+  osc.connect(gain);
+  gain.connect(masterGain);
+  
+  const t = audioCtx.currentTime;
+  gain.gain.setValueAtTime(0, t);
+  gain.gain.linearRampToValueAtTime(0.5, t + 0.05);
+  gain.gain.exponentialRampToValueAtTime(0.01, t + 2);
+  osc.start(t);
+  osc.stop(t + 2);
 }
 
 document.getElementById('btn-audio').addEventListener('click', (e) => {
@@ -192,7 +209,7 @@ const ambient = new THREE.AmbientLight(0xffffff, 0.2);
 scene.add(ambient);
 
 // Humanoid Wireframe (Simple geometry abstraction)
-const bodyMat = new THREE.LineBasicMaterial({ color: 0x4c1d95, transparent: true, opacity: 0.3 });
+const bodyMat = new THREE.LineBasicMaterial({ color: 0x00ffff, transparent: true, opacity: 0.6, linewidth: 2 }); // Made bright cyan and highly visible
 const bodyPts = [];
 // Spine
 bodyPts.push(new THREE.Vector3(0,-3,0), new THREE.Vector3(0,3.5,0));
@@ -381,6 +398,7 @@ function activateChakra(index) {
 
   // Audio
   fadeChakraAudio(index, true);
+  playChime(c.fL); // Play an immediate chime sound for feedback
 
   // Mantra
   getPepTalk(c).then(text => typeMantra(text, c.color));

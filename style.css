@@ -279,22 +279,23 @@ body {
   font-size: 1.2rem;
   letter-spacing: 2px;
   text-transform: uppercase;
-  opacity: 0.5;
+  opacity: 1.0;
+  font-weight: bold;
   animation: breatheText 8s ease-in-out infinite;
 }
 
 @keyframes breathe {
-  0% { transform: scale(0.5); opacity: 0.1; }
-  50% { transform: scale(1.5); opacity: 0.4; }
-  100% { transform: scale(0.5); opacity: 0.1; }
+  0% { transform: scale(0.5); opacity: 0.2; }
+  50% { transform: scale(1.5); opacity: 0.8; }
+  100% { transform: scale(0.5); opacity: 0.2; }
 }
 
 @keyframes breatheText {
-  0% { opacity: 0.2; }
-  25% { opacity: 0.8; }
-  50% { opacity: 0.8; }
-  75% { opacity: 0.2; }
-  100% { opacity: 0.2; }
+  0% { opacity: 0.4; }
+  25% { opacity: 1.0; }
+  50% { opacity: 1.0; }
+  75% { opacity: 0.4; }
+  100% { opacity: 0.4; }
 }
 
 /* Completion Screen */
